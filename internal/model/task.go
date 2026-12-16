@@ -1,39 +1,28 @@
-package main
+package model
 
 import (
 	"strings"
-
-	"gorm.io/gorm"
 )
 
 const (
-	Completed  = "☑"
-	InProgress = "☐"
+	Completed  rune = '☑'
+	InProgress rune = '☐'
 )
 
 type Task struct {
-	gorm.Model
+	Id          uint
 	Name        string
 	Description *string
 	Completed   bool
 }
 
-//func NewTask(id int, name string, description *string) Task {
-//	return Task{
-//		Id:          id,
-//		Name:        name,
-//		Description: description,
-//		Completed:   false,
-//	}
-//}
-
 func (t Task) String() string {
 	var builder strings.Builder
 
 	if t.Completed {
-		builder.WriteString(Completed)
+		builder.WriteRune(Completed)
 	} else {
-		builder.WriteString(InProgress)
+		builder.WriteRune(InProgress)
 	}
 	builder.WriteString("  - ")
 
